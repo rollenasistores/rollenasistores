@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Rollen Jay Asistores. Native Mac apps and web products.">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB84D"/><stop offset="1" stop-color="#FF6B6B"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF6B6B" stop-opacity="0.45"/><stop offset="1" stop-color="#FF6B6B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9E80FF" stop-opacity="0.5"/><stop offset="1" stop-color="#9E80FF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="1200" height="360" rx="28"/></clipPath>
+    <style>
+      .name { font: 800 68px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: -2.5px; fill: #fff; }
+      .line { font: 500 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #fff; fill-opacity: 0.66; }
+      .a { animation: drift 14s ease-in-out infinite alternate; }
+      .b { animation: drift 18s ease-in-out infinite alternate-reverse; }
+      .bar { animation: beat 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+      .rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+      @keyframes beat { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .a, .b, .bar, .rise { animation: none; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="360" fill="#0b0a12"/>
+    <ellipse class="a" cx="330" cy="150" rx="430" ry="290" fill="url(#glowA)"/>
+    <ellipse class="b" cx="880" cy="230" rx="470" ry="310" fill="url(#glowB)"/>
+    <!-- a notch, with a small equaliser beside it -->
+    <path d="M470 0h260v26a18 18 0 0 1-18 18H488a18 18 0 0 1-18-18z" fill="#000"/>
+    <g fill="url(#warm)">
+      <rect class="bar" x="690" y="14" width="4" height="16" rx="2"/>
+      <rect class="bar" x="698" y="14" width="4" height="16" rx="2" style="animation-delay:-0.4s"/>
+      <rect class="bar" x="706" y="14" width="4" height="16" rx="2" style="animation-delay:-0.8s"/>
+    </g>
+    <text class="name rise" x="600" y="186" text-anchor="middle">Rollen Jay Asistores</text>
+    <text class="line rise" x="600" y="236" text-anchor="middle" style="animation-delay:0.15s">Native Mac apps and web products, built in the Philippines.</text>
+    <rect class="rise" x="560" y="270" width="80" height="5" rx="2.500" fill="url(#warm)" style="animation-delay:0.3s"/>
+  </g>
+</svg>
