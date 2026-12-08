@@ -16,11 +16,9 @@
       .a { animation: drift 14s ease-in-out infinite alternate; }
       .b { animation: drift 18s ease-in-out infinite alternate-reverse; }
       .bar { animation: beat 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
-      .rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
       @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
       @keyframes beat { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
-      @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-      @media (prefers-reduced-motion: reduce) { .a, .b, .bar, .rise { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .a, .b, .bar { animation: none; } }
     </style>
   </defs>
   <g clip-path="url(#frame)">
@@ -34,8 +32,8 @@
       <rect class="bar" x="698" y="14" width="4" height="16" rx="2" style="animation-delay:-0.4s"/>
       <rect class="bar" x="706" y="14" width="4" height="16" rx="2" style="animation-delay:-0.8s"/>
     </g>
-    <text class="name rise" x="600" y="186" text-anchor="middle">Rollen Jay Asistores</text>
-    <text class="line rise" x="600" y="236" text-anchor="middle" style="animation-delay:0.15s">Native Mac apps and web products, built in the Philippines.</text>
-    <rect class="rise" x="560" y="270" width="80" height="5" rx="2.500" fill="url(#warm)" style="animation-delay:0.3s"/>
+    <text class="name" x="600" y="186" text-anchor="middle">Rollen Jay Asistores</text>
+    <text class="line" x="600" y="236" text-anchor="middle">Native Mac apps and web products, built in the Philippines.</text>
+    <rect x="560" y="270" width="80" height="5" rx="2.500" fill="url(#warm)"/>
   </g>
 </svg>
