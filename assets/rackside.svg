@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 340" width="590" height="340" role="img" aria-label="Rackside: a native Mac app for looking after Linux servers over SSH.">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB84D"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CBFFF"/><stop offset="1" stop-color="#9E80FF"/></linearGradient>
+    <radialGradient id="glowWarm"><stop offset="0" stop-color="#FF6B6B" stop-opacity="0.5"/><stop offset="1" stop-color="#FF6B6B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowCool"><stop offset="0" stop-color="#9E80FF" stop-opacity="0.55"/><stop offset="1" stop-color="#9E80FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowGreen"><stop offset="0" stop-color="#34D399" stop-opacity="0.4"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect width="590" height="340" rx="26"/></clipPath>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+      .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2.4px; }
+      .title { font-size: 36px; font-weight: 800; letter-spacing: -1.2px; fill: #fff; }
+      .body { font-size: 16px; fill: #fff; fill-opacity: 0.7; }
+      .cmd { font-size: 12.5px; fill: #fff; fill-opacity: 0.55; }
+      .driftA { animation: drift 14s ease-in-out infinite alternate; }
+      .driftB { animation: drift 18s ease-in-out infinite alternate-reverse; }
+      .twinkle { animation: twinkle 3.2s ease-in-out infinite alternate; }
+      .bar { animation: beat 1.1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+      .pulse { animation: pulse 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+      .blink { animation: blink 1.1s steps(2) infinite; }
+      @keyframes drift { from { transform: translateX(-50px); } to { transform: translateX(70px); } }
+      @keyframes twinkle { from { opacity: 0.15; } to { opacity: 0.9; } }
+      @keyframes beat { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+      @keyframes pulse { from { transform: scale(0.75); opacity: 0.6; } to { transform: scale(1.15); opacity: 1; } }
+      @keyframes blink { from { opacity: 1; } to { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="590" height="340" fill="#0d0c14"/>
+    <ellipse class="driftA" cx="120" cy="40" rx="330" ry="240" fill="url(#glowCool)"/>
+    <circle class="twinkle" cx="483" cy="13" r="1.3" fill="#FFB84D" style="animation-delay:-1.9s"/>
+    <circle class="twinkle" cx="62" cy="72" r="1.7" fill="#8CBFFF" style="animation-delay:-0.6s"/>
+    <circle class="twinkle" cx="472" cy="117" r="1.2" fill="#FFB84D" style="animation-delay:-1.6s"/>
+    <circle class="twinkle" cx="372" cy="111" r="1.7" fill="#FFB84D" style="animation-delay:-1.8s"/>
+    <circle class="twinkle" cx="459" cy="80" r="1.6" fill="#8CBFFF" style="animation-delay:-0.1s"/>
+    <circle class="twinkle" cx="332" cy="128" r="2.1" fill="#8CBFFF" style="animation-delay:-0.3s"/>
+    <circle class="twinkle" cx="579" cy="95" r="2.5" fill="#FFB84D" style="animation-delay:-0.2s"/>
+    <text class="kicker" x="34" y="56" fill="url(#cool)">MAC APP · SWIFT</text>
+    <text class="title" x="34" y="98">Rackside</text>
+    <text class="body" x="34" y="132">Look after Linux servers over SSH from a native Mac app.</text><text class="body" x="34" y="156">Processes, Docker, logs, firewall. Nothing to install on the server.</text>
+    <rect x="34" y="198" width="522" height="84" rx="14" fill="#fff" fill-opacity="0.06" stroke="#fff" stroke-opacity="0.09"/>
+    <circle class="pulse" cx="52" cy="216" r="4" fill="#5CE680"/>
+    <text class="mono" x="64" y="220" font-size="11.5" fill="#fff" fill-opacity="0.8">web-01 · connected over SSH</text>
+    <text class="mono" x="540" y="220" text-anchor="end" font-size="11.5" fill="#8CBFFF">CPU 34%</text>
+    <path d="M34.0 232.2 L48.5 222.1 L63.0 230.6 L77.5 235.8 L92.0 227.4 L106.5 222.5 L121.0 239.3 L135.5 267.1 L150.0 277.8 L164.5 263.5 L179.0 245.7 L193.5 243.5 L208.0 248.0 L222.5 238.6 L237.0 217.5 L251.5 209.7 L266.0 228.5 L280.5 254.9 L295.0 263.4 L309.5 255.3 L324.0 252.6 L338.5 263.1 L353.0 267.5 L367.5 229.1 L382.0 201.1 L396.5 191.4 L411.0 205.7 L425.5 241.4 L440.0 241.5 L454.5 237.5 L469.0 249.2 L483.5 271.6 L498.0 278.6 L512.5 259.3 L527.0 234.1 L541.5 227.2 L556.0 234.9 L556 282 L34 282 Z" fill="url(#cool)" fill-opacity="0.12"/>
+    <path d="M34.0 232.2 L48.5 222.1 L63.0 230.6 L77.5 235.8 L92.0 227.4 L106.5 222.5 L121.0 239.3 L135.5 267.1 L150.0 277.8 L164.5 263.5 L179.0 245.7 L193.5 243.5 L208.0 248.0 L222.5 238.6 L237.0 217.5 L251.5 209.7 L266.0 228.5 L280.5 254.9 L295.0 263.4 L309.5 255.3 L324.0 252.6 L338.5 263.1 L353.0 267.5 L367.5 229.1 L382.0 201.1 L396.5 191.4 L411.0 205.7 L425.5 241.4 L440.0 241.5 L454.5 237.5 L469.0 249.2 L483.5 271.6 L498.0 278.6 L512.5 259.3 L527.0 234.1 L541.5 227.2 L556.0 234.9" fill="none" stroke="url(#cool)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+      <animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;0.45;0.9;1" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <text class="mono cmd" x="34" y="312"><tspan fill="#5CE680" fill-opacity="1">$</tspan> brew install --cask rollenasistores/rackside/rackside</text>
+  </g>
+  <rect x="0.75" y="0.75" width="588.5" height="338.5" rx="25.25" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="1.5"/>
+</svg>
