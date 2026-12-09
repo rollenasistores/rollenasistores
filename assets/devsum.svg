@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-label="DevSum: a command-line tool that writes commit messages and work summaries from your Git history.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 340" width="590" height="340" role="img" aria-label="DevSum: a command-line tool that writes commit messages and work summaries from your Git history.">
   <defs>
     <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB84D"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient>
     <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CBFFF"/><stop offset="1" stop-color="#9E80FF"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33CCFF"/><stop offset="1" stop-color="#00FF99"/></linearGradient>
+    <radialGradient id="glowMint"><stop offset="0" stop-color="#33CCFF" stop-opacity="0.4"/><stop offset="1" stop-color="#33CCFF" stop-opacity="0"/></radialGradient>
     <radialGradient id="glowWarm"><stop offset="0" stop-color="#FF6B6B" stop-opacity="0.5"/><stop offset="1" stop-color="#FF6B6B" stop-opacity="0"/></radialGradient>
     <radialGradient id="glowCool"><stop offset="0" stop-color="#9E80FF" stop-opacity="0.55"/><stop offset="1" stop-color="#9E80FF" stop-opacity="0"/></radialGradient>
     <radialGradient id="glowGreen"><stop offset="0" stop-color="#34D399" stop-opacity="0.4"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient>
-    <clipPath id="frame"><rect width="1200" height="230" rx="26"/></clipPath>
+    <clipPath id="frame"><rect width="590" height="340" rx="26"/></clipPath>
     <style>
       text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
@@ -28,25 +30,21 @@
     </style>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="1200" height="230" fill="#0d0c14"/>
-    <ellipse class="driftB" cx="1000" cy="40" rx="420" ry="260" fill="url(#glowGreen)"/>
-    <circle class="twinkle" cx="492" cy="20" r="1.3" fill="#FFB84D" style="animation-delay:-1.9s"/>
-    <circle class="twinkle" cx="63" cy="111" r="1.7" fill="#8CBFFF" style="animation-delay:-0.6s"/>
-    <circle class="twinkle" cx="480" cy="179" r="1.2" fill="#FFB84D" style="animation-delay:-1.6s"/>
-    <circle class="twinkle" cx="378" cy="170" r="1.7" fill="#FFB84D" style="animation-delay:-1.8s"/>
-    <circle class="twinkle" cx="467" cy="123" r="1.6" fill="#8CBFFF" style="animation-delay:-0.1s"/>
-    <circle class="twinkle" cx="337" cy="197" r="2.1" fill="#8CBFFF" style="animation-delay:-0.3s"/>
-    <circle class="twinkle" cx="589" cy="146" r="2.5" fill="#FFB84D" style="animation-delay:-0.2s"/>
-    <circle class="twinkle" cx="551" cy="168" r="1.1" fill="#8CBFFF" style="animation-delay:-0.5s"/>
+    <rect width="590" height="340" fill="#0d0c14"/>
+    <ellipse class="driftA" cx="120" cy="40" rx="330" ry="240" fill="url(#glowGreen)"/>
+    <circle class="twinkle" cx="483" cy="13" r="1.3" fill="#FFB84D" style="animation-delay:-1.9s"/>
+    <circle class="twinkle" cx="62" cy="72" r="1.7" fill="#8CBFFF" style="animation-delay:-0.6s"/>
+    <circle class="twinkle" cx="472" cy="117" r="1.2" fill="#FFB84D" style="animation-delay:-1.6s"/>
+    <circle class="twinkle" cx="372" cy="111" r="1.7" fill="#FFB84D" style="animation-delay:-1.8s"/>
+    <circle class="twinkle" cx="459" cy="80" r="1.6" fill="#8CBFFF" style="animation-delay:-0.1s"/>
+    <circle class="twinkle" cx="332" cy="128" r="2.1" fill="#8CBFFF" style="animation-delay:-0.3s"/>
+    <circle class="twinkle" cx="579" cy="95" r="2.5" fill="#FFB84D" style="animation-delay:-0.2s"/>
     <text class="kicker" x="34" y="56" fill="#5CE680">CLI · TYPESCRIPT</text>
     <text class="title" x="34" y="98">DevSum</text>
-    <text class="body" x="34" y="132">A command-line tool that writes commit messages, manages</text>
-    <text class="body" x="34" y="156">branches and turns your Git history into work summaries.</text>
-    <text class="mono cmd" x="34" y="200"><tspan fill="#5CE680" fill-opacity="1">$</tspan> npm install -g @rollenasistores/devsum</text>
-    <rect x="652" y="34" width="514" height="162" rx="14" fill="#000" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.1"/>
-    <circle cx="672" cy="52" r="4.5" fill="#FF5F57"/><circle cx="688" cy="52" r="4.5" fill="#FEBC2E"/><circle cx="704" cy="52" r="4.5" fill="#28C840"/>
-    <text class="mono" x="676" y="92" font-size="13" fill="#fff" fill-opacity="0.9" opacity="0">$ devsum commit<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.08;0.12;0.92;1" dur="8s" repeatCount="indefinite"/></text><text class="mono" x="676" y="118" font-size="13" fill="#fff" fill-opacity="0.5" opacity="0">Reading staged changes…<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.20;0.24;0.92;1" dur="8s" repeatCount="indefinite"/></text><text class="mono" x="676" y="144" font-size="13" fill="#5CE680" fill-opacity="1" opacity="0">feat(checkout): validate the order total<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.32;0.36;0.92;1" dur="8s" repeatCount="indefinite"/></text><text class="mono" x="676" y="170" font-size="13" fill="#fff" fill-opacity="0.5" opacity="0">Committed to fix/checkout-total<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.44;0.48;0.92;1" dur="8s" repeatCount="indefinite"/></text>
-    <rect class="blink" x="676" y="184" width="8" height="15" fill="#fff" fill-opacity="0.7"/>
+    <text class="body" x="34" y="132">A command-line tool that writes commit messages, manages</text><text class="body" x="34" y="156">branches and turns your Git history into work summaries.</text>
+    <rect x="34" y="198" width="522" height="84" rx="14" fill="#000" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.1"/>
+    <text class="mono" x="50" y="222" font-size="12" fill="#fff" fill-opacity="0.9" opacity="0">$ devsum commit<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.08;0.12;0.92;1" dur="8s" repeatCount="indefinite"/></text><text class="mono" x="50" y="244" font-size="12" fill="#5CE680" fill-opacity="1" opacity="0">feat(checkout): validate the order total<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.22;0.26;0.92;1" dur="8s" repeatCount="indefinite"/></text><text class="mono" x="50" y="266" font-size="12" fill="#fff" fill-opacity="0.5" opacity="0">Committed to fix/checkout-total<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.36;0.40;0.92;1" dur="8s" repeatCount="indefinite"/></text>
+    <text class="mono cmd" x="34" y="312"><tspan fill="#5CE680" fill-opacity="1">$</tspan> npm install -g @rollenasistores/devsum</text>
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="228.5" rx="25.25" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="588.5" height="338.5" rx="25.25" fill="none" stroke="#fff" stroke-opacity="0.1" stroke-width="1.5"/>
 </svg>

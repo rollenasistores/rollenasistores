@@ -4,6 +4,7 @@ import math
 
 WARM = ("#FFB84D", "#FF6B6B")
 COOL = ("#8CBFFF", "#9E80FF")
+MINT = ("#33CCFF", "#00FF99")
 GREEN = "#5CE680"
 RED = "#FF6B66"
 SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif'
@@ -12,6 +13,8 @@ MONO = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace'
 DEFS = f"""
     <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{WARM[0]}"/><stop offset="1" stop-color="{WARM[1]}"/></linearGradient>
     <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{COOL[0]}"/><stop offset="1" stop-color="{COOL[1]}"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{MINT[0]}"/><stop offset="1" stop-color="{MINT[1]}"/></linearGradient>
+    <radialGradient id="glowMint"><stop offset="0" stop-color="{MINT[0]}" stop-opacity="0.4"/><stop offset="1" stop-color="{MINT[0]}" stop-opacity="0"/></radialGradient>
     <radialGradient id="glowWarm"><stop offset="0" stop-color="{WARM[1]}" stop-opacity="0.5"/><stop offset="1" stop-color="{WARM[1]}" stop-opacity="0"/></radialGradient>
     <radialGradient id="glowCool"><stop offset="0" stop-color="{COOL[1]}" stop-opacity="0.55"/><stop offset="1" stop-color="{COOL[1]}" stop-opacity="0"/></radialGradient>
     <radialGradient id="glowGreen"><stop offset="0" stop-color="#34D399" stop-opacity="0.4"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient>"""
@@ -162,24 +165,40 @@ card("rackside", "Rackside: a native Mac app for looking after Linux servers ove
      ["Look after Linux servers over SSH from a native Mac app.", "Processes, Docker, logs, firewall. Nothing to install on the server."],
      "brew install --cask rollenasistores/rackside/rackside", rack_art)
 
-# DevSum: a wide card with a terminal on the right.
-term = [("$ devsum commit", "#fff", 0.9), ("Reading staged changes…", "#fff", 0.5), ("feat(checkout): validate the order total", GREEN, 1), ("Committed to fix/checkout-total", "#fff", 0.5)]
+# Roost: windows opening one after another, each splitting the space of the one before it.
+def tile(x, y, width, height, appear, grow=None, until=1.0):
+    """One window. It fades in at `appear`, keeps the gradient border until `until`, and `grow` animates one side."""
+    fade = f'<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;{appear};{appear + 0.05:.2f};1" dur="8s" repeatCount="indefinite"/>' if appear else ""
+    size = ""
+    if grow:
+        attribute, start_value, end_value, at = grow
+        size = f'<animate attributeName="{attribute}" values="{start_value};{start_value};{end_value};{end_value}" keyTimes="0;{at};{at + 0.05:.2f};1" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0.3 0 0.2 1;0 0 1 1"/>'
+    if grow:  # Without animation the card shows the finished layout.
+        width, height = (grow[2], height) if grow[0] == "width" else (width, grow[2])
+    edge = f'<animate attributeName="stroke-opacity" values="1;1;0;0" keyTimes="0;{until};{until + 0.05:.2f};1" dur="8s" repeatCount="indefinite"/>' if until < 1 else ""
+    return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="7" fill="#fff" fill-opacity="0.08" stroke="url(#mint)" stroke-width="2">{fade}{size}{edge}</rect>'
+
+
+roost_art = f"""<g><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.93;0.97;1" dur="8s" repeatCount="indefinite"/>
+    {tile(35, 199, 520, 82, 0, ("width", 520, 257, 0.15), 0.15)}
+    {tile(298, 199, 257, 82, 0.15, ("height", 82, 38, 0.35), 0.35)}
+    {tile(298, 243, 257, 38, 0.35, ("width", 257, 125, 0.55), 0.55)}
+    {tile(430, 243, 125, 38, 0.55)}</g>"""
+card("roost", "Roost: dynamic tiling for macOS in the manner of Hyprland.", "glowMint", "MAC APP · SWIFT", "url(#mint)", "Roost",
+     ["Dynamic tiling for macOS in the manner of Hyprland. Dwindle", "layout, workspaces, gaps and a gradient border, from the keyboard."],
+     "git clone https://github.com/rollenasistores/roost", roost_art)
+
+# DevSum: a terminal that types out a commit.
+term = [("$ devsum commit", "#fff", 0.9), ("feat(checkout): validate the order total", GREEN, 1), ("Committed to fix/checkout-total", "#fff", 0.5)]
 term_lines = "".join(
-    f'<text class="mono" x="676" y="{92 + i * 26}" font-size="13" fill="{color}" fill-opacity="{opacity}" opacity="0">{text}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{0.08 + i * 0.12:.2f};{0.12 + i * 0.12:.2f};0.92;1" dur="8s" repeatCount="indefinite"/></text>'
+    f'<text class="mono" x="50" y="{222 + i * 22}" font-size="12" fill="{color}" fill-opacity="{opacity}" opacity="0">{text}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{0.08 + i * 0.14:.2f};{0.12 + i * 0.14:.2f};0.92;1" dur="8s" repeatCount="indefinite"/></text>'
     for i, (text, color, opacity) in enumerate(term)
 )
-svg("devsum", 1200, 230, "DevSum: a command-line tool that writes commit messages and work summaries from your Git history.", f"""    <rect width="1200" height="230" fill="#0d0c14"/>
-    <ellipse class="driftB" cx="1000" cy="40" rx="420" ry="260" fill="url(#glowGreen)"/>
-    {stars(8, 600, 230)}
-    <text class="kicker" x="34" y="56" fill="{GREEN}">CLI · TYPESCRIPT</text>
-    <text class="title" x="34" y="98">DevSum</text>
-    <text class="body" x="34" y="132">A command-line tool that writes commit messages, manages</text>
-    <text class="body" x="34" y="156">branches and turns your Git history into work summaries.</text>
-    <text class="mono cmd" x="34" y="200"><tspan fill="{GREEN}" fill-opacity="1">$</tspan> npm install -g @rollenasistores/devsum</text>
-    <rect x="652" y="34" width="514" height="162" rx="14" fill="#000" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.1"/>
-    <circle cx="672" cy="52" r="4.5" fill="#FF5F57"/><circle cx="688" cy="52" r="4.5" fill="#FEBC2E"/><circle cx="704" cy="52" r="4.5" fill="#28C840"/>
-    {term_lines}
-    <rect class="blink" x="676" y="{92 + 4 * 26 - 12}" width="8" height="15" fill="#fff" fill-opacity="0.7"/>""")
+devsum_art = f"""<rect x="34" y="198" width="522" height="84" rx="14" fill="#000" fill-opacity="0.45" stroke="#fff" stroke-opacity="0.1"/>
+    {term_lines}"""
+card("devsum", "DevSum: a command-line tool that writes commit messages and work summaries from your Git history.", "glowGreen", "CLI · TYPESCRIPT", GREEN, "DevSum",
+     ["A command-line tool that writes commit messages, manages", "branches and turns your Git history into work summaries."],
+     "npm install -g @rollenasistores/devsum", devsum_art)
 
 # ── What I work with: rows of chips ──
 rows = [("MAC", "url(#warm)", ["Swift", "SwiftUI", "AppKit", "Swift Package Manager"]),
